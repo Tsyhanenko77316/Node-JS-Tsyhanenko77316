@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Node.js Express laboratorium 77316</title>
+</head>
+<body>
+    <h1>Dane studenta</h1>
+    <p id="wynik">Ładowanie danych...</p>
+    <script>
+        fetch('/api/hello')
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('wynik').innerHTML =
+                    'Imię: ' + data.imie + '<br>' +
+                    'Nazwisko: ' + data.nazwisko + '<br>' +
+                    'Numer indeksu: ' + data.numerIndeksu;
+            })
+            .catch(error => {
+                document.getElementById('wynik').textContent = 'Błąd pobierania danych.';
+                console.error(error);
+            });
+    </script>
+</body>
+</html>
